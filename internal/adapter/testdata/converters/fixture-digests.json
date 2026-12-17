@@ -1,0 +1,14 @@
+{
+  "generated_fixtures": {
+    "proof.xls": "0125226f66e602a975ca8642894764b0d7fd253ba62ebd9c490a37b6d0000e68",
+    "scanned-proof.pdf": "735bba24b61bfda37f5a0c816400cb0f1cd2c72a94f7c7e0f828cfbd456105c4",
+    "proof.doc": "fa9d56c6cbaa6119c3a055493bcbdcec514673701a00844bde3de47cec2ad0d3",
+    "goforward.wav": "97ec638609b9c7eeb616764b4e5713d7ed2d0a8e1a2f8246631d9074d47aaf11",
+    "ocr-proof.png": "52c1551fdafbbec1c3d13aa8a512e5654d4654e4c08265de372f77e89e3a50a0",
+    "speech-and-text.webm": "314f306876aa9d6dec6cdce6957a9d6238b310c996f4b4cc10986cf5fc5464ca",
+    "proof.ppt": "74826c7786c0e65aa42fa0f7a058dcf9c182cc9b3f0508a5f67cfacb756a1569"
+  },
+  "expected_ocr": "ADAPTER OCR PROOF",
+  "expected_office": "LEGACY OFFICE PROOF",
+  "speech_source": "speech-source.json"
+}

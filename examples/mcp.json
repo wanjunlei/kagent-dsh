@@ -1,0 +1,36 @@
+{
+  "apiVersion": "api.kagent.dev/v1alpha3",
+  "kind": "Agent",
+  "metadata": {
+    "name": "dsh-with-approval-example",
+    "namespace": "kagent"
+  },
+  "spec": {
+    "harnessRef": {
+      "name": "dsh-example"
+    },
+    "template": {
+      "inline": {
+        "description": "DSH with human approval for Agent discovery.",
+        "systemPrompt": "Use the requested MCP operation. Respect human approval decisions and do not retry a declined operation.",
+        "modelConfig": {
+          "name": "dsh-model-example"
+        },
+        "tools": [
+          {
+            "mcp": {
+              "server": {
+                "kind": "RemoteMCPServer",
+                "name": "kagent-api"
+              },
+              "tools": [
+                "list_agents"
+              ],
+              "requireApproval": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

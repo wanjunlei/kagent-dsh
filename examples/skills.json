@@ -1,0 +1,83 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "api.kagent.dev/v1alpha3",
+      "kind": "AgentTemplate",
+      "metadata": {
+        "name": "dsh-skills-researcher-example",
+        "namespace": "kagent"
+      },
+      "spec": {
+        "description": "Child Agent with an OCI-mounted skill.",
+        "systemPrompt": "Load child-guide and follow its instructions for the assigned task.",
+        "modelConfig": {
+          "name": "dsh-model-example"
+        },
+        "skills": [
+          {
+            "name": "child-guide",
+            "source": {
+              "oci": "registry.example.invalid/agent-resources:replace-me",
+              "path": "child"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "api.kagent.dev/v1alpha3",
+      "kind": "Agent",
+      "metadata": {
+        "name": "dsh-with-skills-example",
+        "namespace": "kagent"
+      },
+      "spec": {
+        "harnessRef": {
+          "name": "dsh-example"
+        },
+        "template": {
+          "inline": {
+            "description": "DSH with OCI skills and a selected Agent Plugin.",
+            "systemPrompt": "Load the configured skills when relevant and delegate research to researcher.",
+            "modelConfig": {
+              "name": "dsh-model-example"
+            },
+            "skills": [
+              {
+                "name": "verification-guide",
+                "source": {
+                  "oci": "registry.example.invalid/agent-resources:replace-me",
+                  "path": "standalone"
+                }
+              }
+            ],
+            "plugins": [
+              {
+                "source": {
+                  "oci": "registry.example.invalid/agent-resources:replace-me",
+                  "path": "bundle"
+                },
+                "skills": [
+                  "plugin-guide"
+                ]
+              }
+            ],
+            "tools": [
+              {
+                "subAgent": {
+                  "name": "researcher",
+                  "description": "Research using the child-specific configured skill.",
+                  "templateRef": {
+                    "name": "dsh-skills-researcher-example"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

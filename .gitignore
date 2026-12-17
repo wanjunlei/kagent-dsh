@@ -1,0 +1,26 @@
+# Dependencies and generated artifacts
+node_modules/
+/build/
+/.build/
+/bin/
+/test-results/
+/.state/
+/.local/
+/.runtime-build-in-progress/
+__pycache__/
+*.py[cod]
+*.log
+coverage/
+dist/
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.kubeconfig
+kubeconfig*
+*.key
+*.pem
+# Editor files
+.DS_Store
+.idea/
+.vscode/

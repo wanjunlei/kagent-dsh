@@ -1,0 +1,7 @@
+{
+  "source": "https://raw.githubusercontent.com/cmusphinx/pocketsphinx/a9ec4b881de75771d8e6b8ded2823266589cbd5d/test/data/goforward.raw",
+  "source_sha256": "f15c60ec54059d8b66e410d0064945a0b0a04ea56e1ddca1958e493c0cf70e71",
+  "expected": "go forward ten meters",
+  "license": "BSD-2-Clause (PocketSphinx project)",
+  "wav_sha256": "97ec638609b9c7eeb616764b4e5713d7ed2d0a8e1a2f8246631d9074d47aaf11"
+}

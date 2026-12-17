@@ -1,0 +1,77 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "api.kagent.dev/v1alpha3",
+      "kind": "ModelConfig",
+      "metadata": {
+        "name": "dsh-model-example",
+        "namespace": "kagent"
+      },
+      "spec": {
+        "provider": "OpenAI",
+        "model": "REPLACE_WITH_MODEL_NAME",
+        "apiKeySecret": "dsh-model-api-key",
+        "apiKeySecretKey": "OPENAI_API_KEY",
+        "openAI": {
+          "baseUrl": "https://model.example.invalid/v1",
+          "apiFormat": "chatCompletions"
+        }
+      }
+    },
+    {
+      "apiVersion": "api.kagent.dev/v1alpha3",
+      "kind": "Harness",
+      "metadata": {
+        "name": "dsh-example",
+        "namespace": "kagent"
+      },
+      "spec": {
+        "byo": {},
+        "workload": {
+          "image": "registry.example.invalid/dsh-kagent:replace-me",
+          "command": [
+            "/usr/local/bin/dsh-kagent"
+          ]
+        },
+        "env": [
+          {
+            "name": "DSH_CONTEXT_COMPACTION",
+            "value": "{}"
+          }
+        ],
+        "substrate": {
+          "workerPoolRef": {
+            "name": "kagent-default"
+          },
+          "snapshotPolicy": {
+            "location": "s3://your-snapshot-bucket/kagent/"
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "api.kagent.dev/v1alpha3",
+      "kind": "Agent",
+      "metadata": {
+        "name": "dsh-example",
+        "namespace": "kagent"
+      },
+      "spec": {
+        "harnessRef": {
+          "name": "dsh-example"
+        },
+        "template": {
+          "inline": {
+            "description": "DSH first two capability categories, current configured model",
+            "systemPrompt": "You are a coding assistant. Use the configured tools and respect human approval.",
+            "modelConfig": {
+              "name": "dsh-model-example"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

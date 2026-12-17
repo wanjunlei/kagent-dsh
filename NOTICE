@@ -1,0 +1,14 @@
+DSH kagent adapter
+
+Project-owned source is licensed under the Apache License 2.0; see LICENSE.
+Third-party components retain their own licenses.
+
+Upstream components:
+- kagent Go v1.0.1, commit 558e3d761d8ed2b0d23bfef1867a9d1915210121:
+  Go module v0.0.0-20261111150159-558e3d761d8e, pinned in go.mod/go.sum.
+  Apache License 2.0; see third_party/licenses/kagent-LICENSE.
+- DeepSeek Harness 0.2.1-rc.5, installed via pinned npm lock:
+  MIT; license copied from that package to third_party/licenses/dsh-LICENSE.
+
+Other Go, npm and system dependencies retain their own licenses; dependency versions
+are recorded in go.mod/go.sum, package-lock.json and converter package lock.

@@ -1,0 +1,22 @@
+# Runtime image inputs are assembled by scripts/image.sh.
+.git
+.build
+.local
+node_modules
+third_party
+tests
+test-results
+docs
+scripts
+examples
+AGENTS.md
+README.md
+__pycache__
+*.py[cod]
+*.log
+.env
+.env.*
+*.key
+*.pem
+*.kubeconfig
+kubeconfig*

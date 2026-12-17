@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {scrubbedParentEnv} from '/opt/dsh/node_modules/@deepseek-ai/dsh-subprocess/lib/index.js';
+process.env.DSH_ASR_HMM='/missing-configuration-fixture';
+const env=scrubbedParentEnv();assert.equal(env.DSH_ASR_HMM,undefined);
+const data=readFileSync('/fixture/goforward.wav');
+const command=['/usr/bin/python3','/opt/dsh/tools/dsh-convert.py','--kind','audio'];
+const run=argv=>spawnSync(argv[0],argv.slice(1),{env,input:data,encoding:'utf8',timeout:60000,maxBuffer:300000});
+const invalid=run(['/usr/bin/env','DSH_ASR_HMM=/missing-configuration-fixture',...command]);
+assert.notEqual(invalid.status,0);
+const valid=run(['/usr/bin/env','DSH_ASR_HMM=/usr/share/pocketsphinx/model/en-us/en-us','DSH_ASR_LM=/usr/share/pocketsphinx/model/en-us/en-us.lm.bin','DSH_ASR_DICTIONARY=/usr/share/pocketsphinx/model/en-us/cmudict-en-us.dict',...command]);
+assert.equal(valid.status,0,valid.stderr);const result=JSON.parse(valid.stdout);
+assert.equal(result.text,'go forward ten meters');
+console.log(JSON.stringify({status:'passed',inherited_dsh_environment_scrubbed:true,explicit_missing_asset_rejected:true,explicit_asset_paths_recognized:true,actual_result:result,scope:'packaged converter and actual native subprocess environment scrub; not custom acoustic-model quality'},null,2));
