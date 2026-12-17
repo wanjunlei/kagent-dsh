@@ -30,7 +30,7 @@
       "spec": {
         "byo": {},
         "workload": {
-          "image": "registry.example.invalid/dsh-kagent:replace-me",
+          "image": "hub.kubesphere.com.cn/kubesphere/kagent-dsh:replace-me",
           "command": [
             "/usr/local/bin/dsh-kagent"
           ]

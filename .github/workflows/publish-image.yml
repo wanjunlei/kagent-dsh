@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 concurrency:
   group: publish-image-${{ github.ref }}
@@ -18,13 +17,18 @@ jobs:
   publish:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    env:
-      GOPROXY: https://goproxy.cn,https://proxy.golang.org,direct
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+
+      - name: Log in to image registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: hub.kubesphere.com.cn
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
@@ -34,7 +38,7 @@ jobs:
 
       - name: Resolve image name
         id: image
-        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+        run: echo "name=hub.kubesphere.com.cn/kubesphere/kagent-dsh" >> "$GITHUB_OUTPUT"
 
       - name: Generate image tags
         id: meta
@@ -51,13 +55,6 @@ jobs:
         env:
           DSH_IMAGE: ${{ steps.image.outputs.name }}:sha-${{ github.sha }}
         run: make image
-
-      - name: Log in to GHCR
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push image
         env:
