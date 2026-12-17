@@ -45,6 +45,18 @@ DSH_IMAGE=dsh-kagent:dev make verify-candidate
 
 image 只构建 Linux/amd64 并核对二进制摘要，不推送/部署。DSH_DOCKER_NETWORK 默认 host；DSH_BUILD_DOWNLOAD_PROXY 默认 false，设 true 显式沿用 HTTP(S)_PROXY 下载系统依赖。系统包按签名索引和 SHA-256 校验，npm 代理与运行时 egress 分开设置。其他架构另行验证。
 
+## 镜像自动发布
+
+[Publish image](https://github.com/wanjunlei/kagent-dsh/actions/workflows/publish-image.yml) 使用 GitHub 托管的 Linux runner，复用 `make image` 构建 linux/amd64 镜像并核对内置二进制后，发布到 `ghcr.io/wanjunlei/kagent-dsh`。
+
+- 推送 main：发布 `latest` 和 `sha-<完整提交 SHA>`。
+- 推送 `v*` 标签：发布同名版本标签和 SHA 标签，保留 main 的 latest。
+- Actions 页面手动运行：按选定分支或标签使用上述规则，其他分支只发布 SHA 标签。
+
+认证使用自动提供的 `GITHUB_TOKEN`，工作流授予 `contents: read` 和 `packages: write`，无需额外配置仓库密码。每次发布的标签与 digest 显示在运行摘要中，可用 `ghcr.io/wanjunlei/kagent-dsh@sha256:...` 部署。包的可见性由 GHCR 设置管理，私有包需要拉取凭据。
+
+自动发布只验证构建及二进制一致性，不代表完整原生或集群验收通过。
+
 ## 安装与升级
 
 复用完整 Kubernetes、官方 kagent 1.0.1、Substrate 1.0.0、WorkerPool、快照配置和已有 Secret；DSH 固定 0.2.1-rc.5。模板仅引用已有 Secret 的 OPENAI_API_KEY。

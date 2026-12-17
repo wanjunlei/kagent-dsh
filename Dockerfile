@@ -1,5 +1,7 @@
 # Runtime is pinned to the same Node image already verified by the DSH PoC.
 FROM docker.io/library/node@sha256:4bd6219054c8bebcd26a66bfd8ca0bd6e1024b4b97474c59bb7ee3bbcbef4fe8
+LABEL org.opencontainers.image.source="https://github.com/wanjunlei/kagent-dsh" \
+      org.opencontainers.image.licenses="Apache-2.0"
 WORKDIR /opt/dsh
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund \
